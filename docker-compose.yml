@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  nginx:
+    build: .
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Для разработки - монтируем SSL сертификаты
+      - ./ssl:/etc/nginx/ssl
+      # Для разработки - монтируем статический контент
+      - ./html:/usr/share/nginx/html
+      # Для разработки - монтируем конфиг nginx
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    restart: unless-stopped
