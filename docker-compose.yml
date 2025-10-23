@@ -5,7 +5,7 @@ services:
     build: .
     ports:
       - "80:80"
-      - "443:443"
+      - "7443:443"
     volumes:
       # Для разработки - монтируем SSL сертификаты
       - ./ssl:/etc/nginx/ssl

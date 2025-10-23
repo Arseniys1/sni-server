@@ -17,6 +17,6 @@ COPY html/ /usr/share/nginx/html/
 RUN mkdir -p /etc/nginx/ssl
 
 # Открываем порты
-EXPOSE 80 443
+EXPOSE 80 7443
 
 CMD ["nginx", "-g", "daemon off;"]
